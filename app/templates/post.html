@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-12">
+        <!-- Заголовок поста -->
+        <h1 class="mt-5">{{ post.title }}</h1>
+        
+        <!-- Информация об авторе и дате -->
+        <p class="text-muted">
+            Автор: {{ post.author }} | 
+            Опубликовано: {{ post.date.strftime('%d.%m.%Y %H:%M') }}
+        </p>
+        
+        <!-- Изображение -->
+        <div class="row mb-4">
+            <div class="col-md-8 mx-auto">
+                <img src="{{ url_for('static', filename='images/' + post.image_id) }}" 
+                     class="img-fluid rounded" 
+                     alt="Изображение к посту">
+            </div>
+        </div>
+        
+        <!-- Текст поста -->
+        <div class="post-content mb-5">
+            <p>{{ post.text | replace('\n', '<br>') | safe }}</p>
+        </div>
+        
+        <!-- Форма для комментария -->
+        <div class="card mb-4">
+            <div class="card-header bg-dark text-white">
+                <h5 class="mb-0">Оставьте комментарий</h5>
+            </div>
+            <div class="card-body">
+                <form>
+                    <div class="mb-3">
+                        <textarea class="form-control" rows="3" placeholder="Ваш комментарий..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Отправить</button>
+                </form>
+            </div>
+        </div>
+        
+        <!-- Комментарии -->
+        <h3 class="mb-4">Комментарии ({{ post.comments | length }})</h3>
+        
+        {% for comment in post.comments %}
+        <div class="media mb-4">
+            <div class="media-body">
+                <div class="d-flex align-items-center mb-2">
+                    <img src="{{ url_for('static', filename='images/avatar.jpg') }}" 
+                         class="rounded-circle me-3" 
+                         style="width: 50px; height: 50px;" 
+                         alt="Аватар">
+                    <div>
+                        <h5 class="mt-0 mb-1">{{ comment.author }}</h5>
+                        <small class="text-muted">Только что</small>
+                    </div>
+                </div>
+                <p class="ms-5">{{ comment.text }}</p>
+                
+                <!-- Ответы на комментарий -->
+                {% if comment.replies %}
+                <div class="ms-5 mt-3">
+                    {% for reply in comment.replies %}
+                    <div class="media mb-3">
+                        <div class="media-body">
+                            <div class="d-flex align-items-center mb-2">
+                                <img src="{{ url_for('static', filename='images/avatar.jpg') }}" 
+                                     class="rounded-circle me-3" 
+                                     style="width: 40px; height: 40px;" 
+                                     alt="Аватар">
+                                <div>
+                                    <h6 class="mt-0 mb-1">{{ reply.author }}</h6>
+                                    <small class="text-muted">Только что</small>
+                                </div>
+                            </div>
+                            <p class="ms-5">{{ reply.text }}</p>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+                
+                <!-- Кнопка ответа -->
+                <button class="btn btn-sm btn-outline-secondary ms-5 mt-2">Ответить</button>
+            </div>
+        </div>
+        {% if not loop.last %}
+        <hr class="my-4">
+        {% endif %}
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

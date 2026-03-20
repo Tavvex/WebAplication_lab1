@@ -1,0 +1,29 @@
+# Виртуальное окружение
+ve/
+venv/
+env/
+ENV/
+
+# Файлы Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.pyc
+*.pyo
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Системные файлы
+.DS_Store
+Thumbs.db
+
+# Файлы конфигурации
+*.log
+*.pot
+*.pyc
+__pycache__
