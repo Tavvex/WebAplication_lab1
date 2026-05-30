@@ -24,7 +24,7 @@ def generate_comments(replies=True):
 
 def generate_post(i):
     return {
-        'title': 'Заголовок поста',
+        'title': fake.paragraph(nb_sentences=2),
         'text': fake.paragraph(nb_sentences=100),
         'author': fake.name(),
         'date': fake.date_time_between(start_date='-2y', end_date='now'),
@@ -50,3 +50,6 @@ def post(index):
 @app.route('/about')
 def about():
     return render_template('about.html', title='Об авторе')
+
+if __name__ == '__main__':
+    app.run(debug=True)
